@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ===== METADATOS BÁSICOS ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LittleLegends Shop - Minileyendas exclusivas y raras de Team Fight Tactics">
+    <meta name="author" content="LittleLegends Shop">
+    <title>LittleLegends Shop | Minileyendas exclusivas de TFT</title>
+
+    <!-- ===== BOOTSTRAP 5 CSS (CDN) ===== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ===== BOOTSTRAP ICONS (iconos visuales) ===== -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- ===== GOOGLE FONTS: Quicksand (suave) y Press Start 2P (gamer retro) ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ===== ESTILOS PERSONALIZADOS ===== -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ===== FAVICON ===== -->
+     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+    <!-- ============================================= -->
+    <!-- SECCIÓN 1: NAVBAR (Menú de navegación)        -->
+    <!-- Navbar fijo que cambia al hacer scroll        -->
+    <!-- ============================================= -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="navbarPrincipal">
+        <div class="container">
+            <!-- Logo/Marca del emprendimiento -->
+            <a class="navbar-brand" href="#inicio">
+                <i class="bi bi-stars"></i>
+                <span class="brand-text">Little<span class="brand-accent">Legends</span></span>
+            </a>
+
+            <!-- Botón hamburguesa -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
+                <span class="navbar-toggler-icon"></span> <!-- Dibujo de las tres rayitas-->
+            </button>
+
+            <!-- El botón de hamburguesa es una implementación para que cuando la página tenga un tamaño más pequeño, este aparezca. 
+             útil para abrir la página en dispositivos móviles.
+             El data-b-toggle="collapse, nos habla de que al darle click al botón, este expande el contenido del Navbar" -->
+
+            <!-- Enlaces del menú -->
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+                <ul class="navbar-nav ms-auto"> <!-- Usamos una margen start automática-->
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Tienda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Esos son los items del nav-->
+        </div>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- SECCIÓN 2: HERO (Presentación principal)      -->
+    <!-- ============================================= -->
+    <header id="inicio" class="hero-section">
+        <!-- Estrellitas decorativas flotantes -->
+        <div class="estrellas-deco">
+            <i class="bi bi-stars estrella estrella-1"></i>
+            <i class="bi bi-stars estrella estrella-2"></i>
+            <i class="bi bi-stars estrella estrella-3"></i>
+            <i class="bi bi-heart-fill estrella estrella-4"></i>
+            <i class="bi bi-stars estrella estrella-5"></i>
+        </div>
+
+        <!-- Meramente visual para que de la sensación de fantasía -->
+
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-7 hero-texto">
+                    <!-- Etiqueta superior decorativa -->
+                    <p class="hero-tag">
+                        <i class="bi bi-gem"></i> Coleccionables raros y exclusivos
+                    </p> <!-- Agregamos un icono de diamante, para darle mejor presentación, utilizamos el tag de estilo para darle relevancia sutil-->
+
+                    <!-- Título principal -->
+                    <h1 class="hero-title">
+                        Tu próxima <span class="highlight">minileyenda</span><br>
+                        está esperando ...
+                    </h1> <!-- Agregamos un estilo a minileyenda para que tenga un degrade -->
+
+                    <!-- Descripción breve -->
+                    <p class="hero-descripcion">
+                        Encuentra las minileyendas más adorables, raras y exclusivas
+                        de Team Fight Tactics. Skins de evento, ediciones limitadas y
+                        cuentas con colecciones completas, todo al mejor precio.
+                    </p>
+
+                    <!-- Botones de inicio -->
+                    <div class="hero-botones">
+                        <button class="btn btn-primario" onclick="scrollASeccion('servicios')">
+                            Ver catálogo <i class="bi bi-arrow-right"></i> 
+                        </button>
+                        <button class="btn btn-secundario" onclick="scrollASeccion('contacto')">
+                            Contactar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lado decorativo: tarjeta de minileyenda destacada -->
+                <div class="col-lg-5 d-none d-lg-block"> <!-- Esto ayuda a que si la página es más pequeña el elemento se oculta para no desbordar el contenido -->
+                    <div class="featured-card">
+                        <div class="featured-badge"> Destacado</div>
+                        <div class="featured-emoji">
+                            <img src="https://scontent.feoh6-1.fna.fbcdn.net/v/t39.30808-6/518273347_1163066062503489_9041987374441053916_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHNsS3eaCEg7ioj380zv4yuvf1z2-Fj1yG9_XPb4WPXIYtt9ofUDpt7e4MEMZehOVFchwcfBZ88V91IRTBPbYwa&_nc_ohc=c3ER8NnBERkQ7kNvwFmffVk&_nc_oc=AdqjruTKoXupAK7YDQOTvVhdaJlDuKvl93eGFdweqr_wc_BmJrUDvyRqxoOGJ837PYDuiArAaEHuRM9Xe180lu5w&_nc_zt=23&_nc_ht=scontent.feoh6-1.fna&_nc_gid=Ekhx5Ib2XbypTLKSba5bXg&_nc_ss=782a8&oh=00_Af5X9djWkgXUdLY-v2z_MyM86JB9SE3oOJd8raNRLlNv7A&oe=69F9E786" 
+                                alt="Hauntling Especial" 
+                                class="img-fluid rounded-circle" 
+                                style="width: 180px; height: 180px; object-fit: cover;">
+                        </div> <!-- La imagen no sale del contenedor gracias al img-fluid y la redondeamos-->
+                        <h3 class="featured-name">Poliseda Guarniada Estelar</h3>
+                        <p class="featured-rarity"> Edición Limitada</p>
+                        <div class="featured-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Rareza</span>
+                                <span class="stat-value">Mítica</span>
+                            </div>
+                            <div class="stat-item"> <!-- Estructura etiqueta valor-->
+                                <span class="stat-label">Stock</span>
+                                <span class="stat-value">3 disponibles</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================= -->
+    <!-- SECCIÓN 3: SERVICIOS (Productos / Tienda)     -->
+    <!-- ============================================= -->
+    <section id="servicios" class="seccion-servicios">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="seccion-tag"><i class="bi bi-bag-heart"></i> nuestra tienda</p>
+                <h2 class="seccion-titulo">Lo que ofrecemos</h2>
+                <p class="seccion-subtitulo">
+                    Tres formas de conseguir las minileyendas que tanto buscas, con seguridad y atención personalizada.
+                </p>
+            </div>
+
+            <!-- Grid de tarjetas: row + col responsive -->
+            <div class="row g-4">
+
+                <!-- Tarjeta 1: Minileyendas individuales -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tarjeta-servicio h-100">
+                        <div class="tarjeta-icono icono-rosa">
+                            <i class="bi bi-stars"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Minileyendas Individuales</h3>
+                            <p class="card-text">
+                                Compra la minileyenda que te falta para completar tu colección.
+                                Tenemos las más raras: Hauntlings, Silverwings y skins de evento.
+                            </p>
+                            <button class="btn-ver-mas" onclick="alternarDetalle('detalle1')"> <!-- Llamemos a la función alternarDetalle del script-->
+                                <span id="texto-btn-detalle1">Ver más</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </button>
+                            <div class="detalle-extra" id="detalle1">
+                                <hr>
+                                <ul class="lista-detalles">
+                                    <li><i class="bi bi-heart-fill"></i> Más de 50 modelos disponibles</li>
+                                    <li><i class="bi bi-heart-fill"></i> Skins exclusivos de eventos pasados</li>
+                                    <li><i class="bi bi-heart-fill"></i> Entrega en menos de 24 horas</li>
+                                    <li><i class="bi bi-heart-fill"></i> Garantía de autenticidad</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Cuentas con colecciones -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tarjeta-servicio h-100">
+                        <div class="tarjeta-icono icono-azul">
+                            <i class="bi bi-trophy"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Cuentas Coleccionistas</h3>
+                            <p class="card-text">
+                                ¿Quieres empezar con todo? Vendemos cuentas con colecciones
+                                completas de minileyendas raras y rangos altos.
+                            </p>
+                            <button class="btn-ver-mas" onclick="alternarDetalle('detalle2')">
+                                <span id="texto-btn-detalle2">Ver más</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </button>
+                            <div class="detalle-extra" id="detalle2">
+                                <hr>
+                                <ul class="lista-detalles">
+                                    <li><i class="bi bi-heart-fill"></i> Cuentas verificadas y limpias</li>
+                                    <li><i class="bi bi-heart-fill"></i> Cambio de correo incluido</li>
+                                    <li><i class="bi bi-heart-fill"></i> Inventario detallado por cuenta</li>
+                                    <li><i class="bi bi-heart-fill"></i> Soporte post-venta de 30 días</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Pases de evento -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tarjeta-servicio h-100">
+                        <div class="tarjeta-icono icono-lila">
+                            <i class="bi bi-ticket-perforated"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Pases y RP</h3>
+                            <p class="card-text">
+                                Recarga RP a precio reducido y consigue pases de evento
+                                para conseguir las minileyendas más nuevas en oferta.
+                            </p>
+                            <button class="btn-ver-mas" onclick="alternarDetalle('detalle3')">
+                                <span id="texto-btn-detalle3">Ver más</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </button>
+                            <div class="detalle-extra" id="detalle3">
+                                <hr>
+                                <ul class="lista-detalles">
+                                    <li><i class="bi bi-heart-fill"></i> Hasta 30% de descuento sobre RP oficial</li>
+                                    <li><i class="bi bi-heart-fill"></i> Pases del evento actual disponibles</li>
+                                    <li><i class="bi bi-heart-fill"></i> Pago seguro vía Nequi, Daviplata o PSE</li>
+                                    <li><i class="bi bi-heart-fill"></i> Recarga inmediata a tu cuenta</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Toda esta sección tiene una lógica muy similar, solo se cambiaron detalles e información, para mantener la armonía del diseño-->
+
+    <!-- ============================================= -->
+    <!-- SECCIÓN 4: NOSOTROS                           -->
+    <!-- ============================================= -->
+    <section id="nosotros" class="seccion-nosotros">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="seccion-tag"><i class="bi bi-controller"></i> sobre nosotros</p>
+                    <h2 class="seccion-titulo text-start">Por jugadores, para jugadores</h2>
+                    <p class="texto-nosotros">
+                        Somos un equipo de jugadores apasionados de TFT que entendemos
+                        lo difícil que es conseguir esa minileyenda especial: la dropeas
+                        una vez en tu vida o pagas precios absurdos en otros lugares.
+                    </p>
+                    <p class="texto-nosotros">
+                        En <strong>LittleLegends Shop</strong> queremos que cada coleccionista
+                        pueda tener las skins que ama, sin riesgos y sin pagar de más.
+                        Llevamos más de 2 años entregando minileyendas a jugadores de toda Latinoamérica.
+                    </p>
+                </div> <!-- Información de ejemplo del problema que se busca resolver -->
+
+                <!-- CONTEXTO: Cómo las minileyendas son bastante costosas, hay algunas que solo se pueden canjear con gacha, totalmente a la suerte.
+                 Por eso, mi emprendimiento busca solucionar ese problema y que esas skins tan escasas sean para todos.-->
+
+                <div class="col-lg-6">
+                    <!-- Estadísticas del negocio -->
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <h3 class="stat-numero">+800</h3>
+                                <p class="stat-label">Clientes felices</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <h3 class="stat-numero">+50</h3>
+                                <p class="stat-label">Skins disponibles</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <h3 class="stat-numero">2 años</h3>
+                                <p class="stat-label">En el mercado</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <h3 class="stat-numero">100%</h3>
+                                <p class="stat-label">Compras seguras</p>
+                            </div>
+                        </div>
+                    </div> <!-- Esto sirve para enganchar al cliente, siempre se buscan las estadísticas antes de confiar, sabiendo 
+                    que Riot Games es una empresa tan grande, es díficil y banneable comprar skins por terceros-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SECCIÓN 5: CONTACTO (Formulario)              -->
+    <!-- ============================================= -->
+    <section id="contacto" class="seccion-contacto">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="seccion-tag"><i class="bi bi-chat-heart"></i> escríbenos</p>
+                <h2 class="seccion-titulo">¿Buscas una skin específica?</h2>
+                <p class="seccion-subtitulo">
+                    Cuéntanos qué minileyenda buscas y te confirmamos disponibilidad y precio en menos de 24 horas.
+                </p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Formulario: novalidate desactiva validación nativa para usar la propia -->
+                    <form id="formularioContacto" class="form-personalizado" novalidate>
+
+                        <!-- Campo: Nombre -->
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre o nick *</label>
+                            <input type="text" class="form-control" id="nombre" placeholder="Ej: AzaelTFT">
+                            <div class="mensaje-error" id="error-nombre"></div>
+                        </div>
+
+                        <!-- Fila: email + servidor -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Correo electrónico *</label>
+                                <input type="email" class="form-control" id="email" placeholder="tu@correo.com">
+                                <div class="mensaje-error" id="error-email"></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="servidor" class="form-label">Servidor</label>
+                                <select class="form-select" id="servidor"> <!-- Esto teniendo en cuenta la cantidad de servidores que hay en Riot Games-->
+                                    <option value="LAN">LAN (Latinoamérica Norte)</option>
+                                    <option value="LAS">LAS (Latinoamérica Sur)</option>
+                                    <option value="NA">NA (Norteamérica)</option>
+                                    <option value="EUW">EUW (Europa Oeste)</option>
+                                    <option value="BR">BR (Brasil)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Campo: Tipo de consulta -->
+                        <div class="mb-3">
+                            <label for="asunto" class="form-label">¿Qué te interesa? *</label>
+                            <select class="form-select" id="asunto">
+                                <option value="">Selecciona una opción</option>
+                                <option value="minileyenda">Comprar una minileyenda</option>
+                                <option value="cuenta">Comprar una cuenta coleccionista</option>
+                                <option value="rp">Recargar RP / pase de evento</option>
+                                <option value="otro">Otra consulta</option>
+                            </select>
+                            <div class="mensaje-error" id="error-asunto"></div>
+                        </div>
+
+                        <!-- Campo: Mensaje -->
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje *</label>
+                            <textarea class="form-control" id="mensaje" rows="4" placeholder="Cuéntanos qué skin buscas, presupuesto, dudas..."></textarea>
+                            <div class="mensaje-error" id="error-mensaje"></div>
+                        </div>
+
+                        <!-- Botón de envío -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primario btn-lg">
+                                Enviar mensaje <i class="bi bi-send"></i>
+                            </button>
+                        </div>
+
+                        <!-- Mensaje de éxito (oculto inicialmente, se muestra con JS) -->
+                        <div id="mensajeExito" class="alerta-exito mt-4" style="display:none;">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>¡Listo! Recibimos tu mensaje. Te respondemos en menos de 24 horas.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SECCIÓN 6: FOOTER                             -->
+    <!-- ============================================= -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <!-- Columna 1: Marca + descripción breve -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-titulo">
+                        <i class="bi bi-stars"></i> Little<span class="brand-accent">Legends</span>
+                    </h5>
+                    <p class="footer-texto">
+                        La tienda favorita de coleccionistas de TFT en Latinoamérica.
+                        Skins raras, precios justos y atención rápida.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Información de contacto -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-titulo">Contáctanos</h5>
+                    <p class="footer-texto">
+                        <i class="bi bi-whatsapp"></i> +57 318 5990913<br>
+                        <i class="bi bi-envelope-fill"></i> hola@littlelegends.shop<br>
+                        <i class="bi bi-clock-fill"></i> Lunes a Viernes · 9 AM - 9 PM
+                    </p>
+                </div>
+
+                <!-- Columna 3: Redes sociales -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-titulo">Síguenos</h5>
+                    <div class="redes-sociales">
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" aria-label="Discord"><i class="bi bi-discord"></i></a>
+                        <a href="#" aria-label="Twitch"><i class="bi bi-twitch"></i></a>
+                    </div>
+                </div> <!-- Siempre es importante agregar lineas de contacto adicional -->
+            </div>
+            <hr class="footer-linea">
+            <p class="text-center mb-0 footer-copy">
+                © 2026 LittleLegends Shop · Hecho con <i class="bi bi-heart-fill"></i> para los coleccionistas. 
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================= -->
+    <!-- BOTÓN FLOTANTE: Volver arriba                 -->
+    <!-- ============================================= -->
+    <button id="botonArriba" class="boton-arriba" onclick="volverArriba()" aria-label="Volver arriba">
+        <i class="bi bi-arrow-up"></i> <!-- Una flecha hacia arriba para que sea más sutil -->
+    </button>
+
+    <!-- ===== BOOTSTRAP ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ===== JAVASCRIPT PERSONALIZADO ===== -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!-- ========= HECHO POR SARA ALVAREZ BELLO ========= -->

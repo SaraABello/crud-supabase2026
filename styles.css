@@ -1,0 +1,813 @@
+/* =========================================================
+   ARCHIVO: styles.css
+   PROYECTO: LittleLegends Shop - Landing Page
+   DESCRIPCIÓN: Estilos personalizados que complementan Bootstrap
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES CSS - Paleta de colores y configuración global
+   ---------------------------------------------------------
+   Inspiración: paleta pastel (rosa, azul claro, lila)
+   ========================================================= */
+:root {
+    /* Colores primarios: tonos pastel suaves */
+    --color-rosa: #FFB6D9;            /* rosa pastel principal */
+    --color-rosa-fuerte: #FF8FBF;     /* rosa para hover y acentos */
+    --color-rosa-suave: #FFE0EF;      /* rosa muy claro para fondos */
+
+    --color-azul: #B5DEFF;            /* azul cielo pastel */
+    --color-azul-fuerte: #7CC1F5;     /* azul más saturado para acentos */
+    --color-azul-suave: #E3F2FF;      /* azul muy claro para fondos */
+
+    --color-lila: #D4B5FF;            /* lila pastel para variar */
+    --color-lila-fuerte: #B68FF0;     /* lila más fuerte */
+
+    /* Colores neutros */
+    --color-blanco: #FFFFFF;
+    --color-crema: #FFF9FC;           /* casi blanco con tinte rosa */
+    --color-texto-oscuro: #5C4A6E;    /* morado oscuro para textos (más suave que negro) */
+    --color-texto-medio: #8B7BA0;     /* gris-lila para textos secundarios */
+    --color-error: #FF6B9D;           /* rosa fuerte para errores (en lugar de rojo) */
+    --color-exito: #95D5B2;           /* verde menta pastel para éxito */
+
+    /* Tipografías */
+    --fuente-principal: 'Quicksand', sans-serif;
+    --fuente-titulo: 'Press Start 2P', cursive;
+
+    /* Sombras suaves */
+    --sombra-suave: 0 4px 20px rgba(255, 143, 191, 0.15);
+    --sombra-media: 0 10px 30px rgba(180, 143, 240, 0.25);
+    --sombra-fuerte: 0 15px 40px rgba(180, 143, 240, 0.3);
+
+    /* Transición estándar */
+    --transicion: all 0.3s ease;
+}
+
+
+/* =========================================================
+   2. ESTILOS GLOBALES
+   ========================================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    color: var(--color-texto-oscuro);
+    background-color: var(--color-blanco);
+    line-height: 1.6;
+    overflow-x: hidden; /* Evita scroll horizontal accidental */
+}
+
+/* Scroll suave nativo */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Compensa el navbar fijo */
+}
+
+
+/* =========================================================
+   3. NAVBAR - Menú de navegación superior
+   ---------------------------------------------------------
+   Inicia semitransparente y se vuelve más sólido al hacer scroll
+   ========================================================= */
+.navbar-custom {
+    background-color: rgba(255, 224, 239, 0.85);
+    backdrop-filter: blur(10px); /* Efecto cristal esmerilado */
+    padding: 1rem 0;
+    transition: var(--transicion);
+}
+
+/* Estado al hacer scroll: navbar más compacto y con sombra */
+.navbar-custom.navbar-scrolled {
+    padding: 0.5rem 0;
+    box-shadow: var(--sombra-suave);
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-texto-oscuro) !important; /* Esta etiqueta de "!important" es una instrucción para que ignore cualquier otra indicación, es decir, que esta instrucción siempre sea primero */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand i {
+    color: var(--color-rosa-fuerte);
+    font-size: 1.6rem;
+}
+
+.brand-accent {
+    color: var(--color-azul-fuerte); /* "Legends" en azul para destacar */
+}
+
+.navbar-custom .nav-link {
+    color: var(--color-texto-oscuro) !important;
+    font-weight: 600;
+    margin: 0 0.5rem;
+    position: relative;
+    transition: var(--transicion);
+}
+
+/* Línea decorativa al hacer hover */
+.navbar-custom .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-rosa-fuerte), var(--color-azul-fuerte));
+    border-radius: 2px;
+    transition: var(--transicion);
+    transform: translateX(-50%);
+}
+
+.navbar-custom .nav-link:hover::after {
+    width: 80%;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--color-rosa-fuerte) !important;
+}
+
+
+/* =========================================================
+   4. SECCIÓN HERO - Presentación principal
+   ========================================================= */
+.hero-section {
+    /* Gradiente diagonal pastel: rosa a azul */
+    background: linear-gradient(135deg, var(--color-rosa-suave) 0%, var(--color-azul-suave) 100%);
+    color: var(--color-texto-oscuro);
+    padding-top: 80px; /* Compensa navbar fijo */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Patrón decorativo de puntos en el fondo del hero */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle, rgba(255, 143, 191, 0.15) 1.5px, transparent 1.5px);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+/* Estrellitas decorativas que flotan en el fondo */
+.estrellas-deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.estrella {
+    position: absolute;
+    color: var(--color-rosa-fuerte);
+    opacity: 0.4;
+    animation: flotarEstrella 4s ease-in-out infinite;
+}
+
+.estrella-1 { top: 15%; left: 8%;  font-size: 2rem; color: var(--color-rosa-fuerte); animation-delay: 0s; }
+.estrella-2 { top: 30%; right: 12%; font-size: 1.5rem; color: var(--color-azul-fuerte); animation-delay: 1s; }
+.estrella-3 { bottom: 20%; left: 5%; font-size: 2.5rem; color: var(--color-lila-fuerte); animation-delay: 2s; }
+.estrella-4 { top: 60%; left: 45%; font-size: 1.2rem; color: var(--color-rosa-fuerte); animation-delay: 1.5s; }
+.estrella-5 { bottom: 30%; right: 8%; font-size: 1.8rem; color: var(--color-azul-fuerte); animation-delay: 2.5s; }
+
+@keyframes flotarEstrella {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+    50%      { transform: translateY(-15px) rotate(10deg); opacity: 0.7; }
+}
+
+.hero-texto {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    color: var(--color-rosa-fuerte);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--color-texto-oscuro);
+}
+
+/* Palabra destacada con gradiente */
+.highlight {
+    background: linear-gradient(135deg, var(--color-rosa-fuerte) 0%, var(--color-lila-fuerte) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.hero-descripcion {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    color: var(--color-texto-medio);
+    max-width: 600px;
+    font-weight: 500;
+}
+
+.hero-botones {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   5. BOTONES PERSONALIZADOS
+   ========================================================= */
+.btn-primario {
+    background: linear-gradient(135deg, var(--color-rosa-fuerte) 0%, var(--color-lila-fuerte) 100%);
+    color: var(--color-blanco);
+    border: none;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    font-family: var(--fuente-principal);
+    border-radius: 50px; /* Píldora suave */
+    transition: var(--transicion);
+    box-shadow: 0 4px 15px rgba(255, 143, 191, 0.4);
+}
+
+.btn-primario:hover {
+    /* Efecto de levantamiento al hacer hover */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 143, 191, 0.6);
+    color: var(--color-blanco);
+}
+
+.btn-secundario {
+    background-color: var(--color-blanco);
+    color: var(--color-rosa-fuerte);
+    border: 2px solid var(--color-rosa-fuerte);
+    padding: 0.7rem 2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: var(--transicion);
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-rosa-fuerte);
+    color: var(--color-blanco);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 143, 191, 0.4);
+}
+
+
+/* =========================================================
+   6. TARJETA DESTACADA EN EL HERO
+   ---------------------------------------------------------
+   Tarjeta decorativa con animación flotante
+   ========================================================= */
+.featured-card {
+    background: var(--color-blanco);
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--sombra-fuerte);
+    position: relative;
+    border: 3px solid var(--color-rosa);
+    /* Animación flotante sutil */
+    animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-15px) rotate(2deg); }
+}
+
+.featured-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--color-rosa-fuerte), var(--color-lila-fuerte));
+    color: var(--color-blanco);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: var(--sombra-suave);
+}
+
+.featured-emoji {
+    font-size: 5rem;
+    margin: 1rem 0;
+    animation: rebotar 2s ease-in-out infinite;
+}
+
+@keyframes rebotar {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+}
+
+.featured-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.featured-rarity {
+    color: var(--color-lila-fuerte);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.featured-stats {
+    background: var(--color-rosa-suave);
+    border-radius: 16px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-around;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item .stat-label {
+    font-size: 0.8rem;
+    color: var(--color-texto-medio);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-item .stat-value {
+    font-size: 1rem;
+    color: var(--color-rosa-fuerte);
+    font-weight: 700;
+    margin-top: 0.2rem;
+}
+
+
+/* =========================================================
+   7. ESTILOS COMUNES PARA SECCIONES
+   ========================================================= */
+section {
+    padding: 5rem 0;
+}
+
+.seccion-tag {
+    color: var(--color-rosa-fuerte);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.seccion-titulo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+    margin-bottom: 1rem;
+}
+
+.seccion-subtitulo {
+    font-size: 1.1rem;
+    color: var(--color-texto-medio);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   8. SECCIÓN SERVICIOS - Tarjetas
+   ========================================================= */
+.seccion-servicios {
+    background-color: var(--color-crema);
+    position: relative;
+}
+
+.tarjeta-servicio {
+    border: none;
+    border-radius: 24px;
+    padding: 2rem;
+    background-color: var(--color-blanco);
+    box-shadow: var(--sombra-suave);
+    transition: var(--transicion);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Línea de acento superior con gradiente que aparece al hacer hover */
+.tarjeta-servicio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--color-rosa-fuerte), var(--color-azul-fuerte), var(--color-lila-fuerte));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.tarjeta-servicio:hover::before {
+    transform: scaleX(1);
+}
+
+/* Animación principal de la tarjeta al hacer hover */
+.tarjeta-servicio:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.tarjeta-icono {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--color-blanco);
+    margin-bottom: 1.5rem;
+    transition: var(--transicion);
+}
+
+/* Cada tarjeta tiene un color diferente: variedad visual */
+.icono-rosa { background: linear-gradient(135deg, var(--color-rosa) 0%, var(--color-rosa-fuerte) 100%); }
+.icono-azul { background: linear-gradient(135deg, var(--color-azul) 0%, var(--color-azul-fuerte) 100%); }
+.icono-lila { background: linear-gradient(135deg, var(--color-lila) 0%, var(--color-lila-fuerte) 100%); }
+
+/* El icono rota ligeramente al hacer hover */
+.tarjeta-servicio:hover .tarjeta-icono {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+    margin-bottom: 1rem;
+}
+
+.card-text {
+    color: var(--color-texto-medio);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+/* Botón "Ver más" minimalista */
+.btn-ver-mas {
+    background: none;
+    border: none;
+    color: var(--color-rosa-fuerte);
+    font-weight: 700;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transicion);
+    cursor: pointer;
+    font-family: var(--fuente-principal);
+}
+
+.btn-ver-mas:hover {
+    color: var(--color-lila-fuerte);
+    gap: 0.8rem; /* Pequeño espacio extra al hacer hover */
+}
+
+/* Rotación del ícono cuando el detalle está abierto */
+.btn-ver-mas.activo i {
+    transform: rotate(180deg);
+}
+
+.btn-ver-mas i {
+    transition: transform 0.3s ease;
+}
+
+/* Detalles ocultos por defecto, se muestran con JS */
+.detalle-extra {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.detalle-extra.mostrar {
+    max-height: 500px; /* valor alto para permitir contenido variable */
+}
+
+.lista-detalles {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-detalles li {
+    padding: 0.4rem 0;
+    color: var(--color-texto-medio);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.lista-detalles i {
+    color: var(--color-rosa-fuerte);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   9. SECCIÓN NOSOTROS - con estadísticas
+   ========================================================= */
+.seccion-nosotros {
+    background-color: var(--color-blanco);
+}
+
+.texto-nosotros {
+    font-size: 1.05rem;
+    color: var(--color-texto-medio);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+}
+
+.texto-nosotros strong {
+    color: var(--color-rosa-fuerte);
+}
+
+.stat-box {
+    background: linear-gradient(135deg, var(--color-rosa-suave) 0%, var(--color-azul-suave) 100%);
+    color: var(--color-texto-oscuro);
+    padding: 2rem 1rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: var(--transicion);
+    border: 2px solid transparent;
+}
+
+.stat-box:hover {
+    transform: scale(1.05);
+    border-color: var(--color-rosa);
+    box-shadow: var(--sombra-suave);
+}
+
+.stat-numero {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-rosa-fuerte), var(--color-lila-fuerte));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.3rem;
+}
+
+.stat-label {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--color-texto-medio);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   10. SECCIÓN CONTACTO - Formulario
+   ========================================================= */
+.seccion-contacto {
+    background: linear-gradient(135deg, var(--color-rosa-suave) 0%, var(--color-azul-suave) 100%);
+}
+
+.form-personalizado {
+    background-color: var(--color-blanco);
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: var(--sombra-media);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--color-texto-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid var(--color-rosa-suave);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    transition: var(--transicion);
+    font-family: var(--fuente-principal);
+    color: var(--color-texto-oscuro);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-rosa-fuerte);
+    box-shadow: 0 0 0 4px rgba(255, 143, 191, 0.15);
+}
+
+.form-control::placeholder {
+    color: var(--color-texto-medio);
+    opacity: 0.6;
+}
+
+/* Campos con error (clase aplicada con JS) */
+.form-control.error,
+.form-select.error {
+    border-color: var(--color-error);
+    background-color: rgba(255, 107, 157, 0.05);
+}
+
+.mensaje-error {
+    color: var(--color-error);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    min-height: 20px; /* Reserva espacio para evitar saltos en el layout */
+    font-weight: 600;
+}
+
+/* Mensaje de éxito que aparece tras enviar correctamente */
+.alerta-exito {
+    background-color: #E8F8EF;
+    color: #2E7D5B;
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    border-left: 5px solid var(--color-exito);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    /* Animación de entrada */
+    animation: slideIn 0.5s ease;
+}
+
+.alerta-exito i {
+    font-size: 1.5rem;
+    color: var(--color-exito);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+.footer-custom {
+    background: linear-gradient(135deg, #2D1B3D 0%, #4A3868 100%);
+    color: var(--color-blanco);
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-titulo {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-blanco);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-titulo i {
+    color: var(--color-rosa);
+}
+
+.footer-titulo .brand-accent {
+    color: var(--color-azul);
+}
+
+.footer-texto {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.footer-texto i {
+    color: var(--color-rosa);
+    margin-right: 0.4rem;
+}
+
+/* Iconos de redes sociales */
+.redes-sociales {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.redes-sociales a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-blanco);
+    text-decoration: none;
+    transition: var(--transicion);
+    font-size: 1.1rem;
+}
+
+.redes-sociales a:hover {
+    background: linear-gradient(135deg, var(--color-rosa-fuerte), var(--color-lila-fuerte));
+    color: var(--color-blanco);
+    transform: translateY(-3px) rotate(-5deg);
+}
+
+.footer-linea {
+    border-color: rgba(255, 255, 255, 0.2);
+    margin: 2rem 0 1.5rem;
+}
+
+.footer-copy {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.footer-copy i {
+    color: var(--color-rosa);
+}
+
+
+/* =========================================================
+   12. BOTÓN FLOTANTE "VOLVER ARRIBA"
+   ========================================================= */
+.boton-arriba {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-rosa-fuerte) 0%, var(--color-lila-fuerte) 100%);
+    color: var(--color-blanco);
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: var(--sombra-media);
+    /* Estado oculto inicial */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: var(--transicion);
+    z-index: 999;
+}
+
+/* Estado visible al hacer scroll */
+.boton-arriba.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.boton-arriba:hover {
+    transform: translateY(-5px) rotate(360deg);
+    box-shadow: var(--sombra-fuerte);
+}
+
+
+/* =========================================================
+   13. MEDIA QUERIES - Diseño responsive
+   ---------------------------------------------------------
+   Bootstrap maneja la mayoría con sus clases, pero ajustamos
+   algunos elementos personalizados
+   ========================================================= */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 991px) {
+    .hero-title         { font-size: 2.5rem; }
+    .seccion-titulo     { font-size: 2rem; }
+    .hero-section       { padding: 100px 0 60px; }
+}
+
+/* Móviles */
+@media (max-width: 576px) {
+    .hero-title         { font-size: 2rem; }
+    .hero-descripcion   { font-size: 1rem; }
+    .seccion-titulo     { font-size: 1.7rem; }
+    .form-personalizado { padding: 1.5rem; }
+    .hero-botones       { flex-direction: column; }
+    .hero-botones .btn  { width: 100%; }
+    .boton-arriba {
+        bottom: 20px;
+        right: 20px;
+        width: 46px;
+        height: 46px;
+    }
+}
